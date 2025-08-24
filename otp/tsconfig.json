@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    /* Language & Environment */
+    "target": "ES2020",                       /* Output modern JS */
+    "lib": ["ES2020"],                        /* Available libs */
+    "module": "CommonJS",                     /* Node.js uses CommonJS */
+    "moduleResolution": "node",               /* Node-style resolution */
+    "esModuleInterop": true,                  /* Allow default imports from CJS */
+    "allowSyntheticDefaultImports": true,     /* Support import express from "express" */
+    "resolveJsonModule": true,                /* Allow importing .json files */
+    "types": ["node"],                        /* Include Node types */
+
+    /* Output */
+    "outDir": "./dist",                       /* Compiled JS output */
+    "rootDir": "./src",                       /* Source TS files */
+
+    /* Strictness */
+    "strict": true,                           /* Enable all strict type checks */
+    "forceConsistentCasingInFileNames": true, /* Catch casing errors */
+    "skipLibCheck": true                      /* Skip .d.ts checking (faster) */
+  },
+  "include": ["src"],                         /* Compile only src folder */
+  "exclude": ["node_modules", "dist"]         /* Ignore build output */
+}

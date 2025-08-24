@@ -1,0 +1,93 @@
+
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Inter, Arial, sans-serif" />
+      <mj-text font-size="16px" line-height="1.7" color="#22223b" />
+      <mj-button inner-padding="16px 28px" border-radius="12px" font-weight="700" font-size="18px" />
+      <mj-section padding="0px" />
+      <mj-column padding="0px" />
+    </mj-attributes>
+    <mj-breakpoint width="480px" />
+    <mj-preview>Your OTP for <%= appName %> is <%= otp %> — valid for 5 minutes.</mj-preview>
+    <mj-attributes>
+      <mj-class name="muted" color="#6b7280" />
+      <mj-class name="code" font-size="36px" font-weight="800" letter-spacing="6px" color="#3a86ff" />
+      <mj-class name="small" font-size="14px" color="#6b7280" />
+    </mj-attributes>
+    <mj-style inline="inline">
+      .card {
+        box-shadow: 0 4px 24px 0 #e0e7ef;
+        border-radius: 18px;
+        border: 1px solid #e0e7ef;
+      }
+      .brand {
+        font-size: 28px !important;
+        color: #3a86ff !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px;
+        margin-bottom: 0;
+      }
+      .footer-link a { color: #3a86ff !important; text-decoration: none; }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#f6f8fa">
+    <!-- Brand Header -->
+    <mj-section padding="32px 0 0">
+      <mj-column>
+  <mj-text align="center" css-class="brand">
+    <%= appName.toUpperCase() %>
+  </mj-text>
+      </mj-column>
+    </mj-section>
+    <!-- Card -->
+    <mj-section background-color="#fff" border-radius="18px" padding="0" css-class="card">
+      <mj-column padding="32px 32px 12px">
+        <!-- OTP code at the top center, uppercase -->
+        <mj-text css-class="code" align="center" padding="12px 0 24px" font-size="48px" font-weight="900" color="#3a86ff" letter-spacing="8px" line-height="1.2">
+          <%= otp.toUpperCase() %>
+        </mj-text>
+        <mj-text font-size="24px" font-weight="800" color="#22223b" align="center" padding="0 0 8px">
+          Email Verification Required
+        </mj-text>
+        <mj-divider border-color="#e0e7ef" padding="0 0 18px" />
+        <mj-text align="center">
+          Hi <b><%= name || "there" %></b>,<br/>
+          Please use the one-time password above to continue. This code is valid for <b>5 minutes</b>.
+        </mj-text>
+        <!-- CTA button (optional deep link) -->
+        <mj-button
+          href="<%= verifyUrl || '#' %>"
+          background-color="#3a86ff"
+          color="#fff"
+          align="center"
+          padding="24px 0 10px"
+        >
+          Verify & Continue
+        </mj-button>
+        <mj-text class="muted" align="center" padding="10px 0 0">
+          If the button doesn't work, enter the code manually in the app:<br/><b><%= otp.toUpperCase() %></b>
+        </mj-text>
+    <mj-text class="small" align="center" padding="16px 0 0">
+          <span style="color:#e63946;">Do not share this code with anyone.</span> If you didn’t request this, you can safely ignore this email.
+        </mj-text>
+        <mj-divider border-color="#e0e7eb" padding="18px 0 10px" />
+        <mj-text class="small footer-link" align="center">
+          Need help? <a href="mailto:<%= supportEmail %>"><%= supportEmail %></a>
+          <% if (helpUrl) { %> • <a href="<%= helpUrl %>">Help Center</a><% } %>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <!-- Footer -->
+    <mj-section padding="18px 0 32px">
+      <mj-column>
+        <mj-text class="small" align="center">
+          © <%= new Date().getFullYear() %> <%= appName %>. All rights reserved.
+        </mj-text>
+        <mj-text class="small" align="center">
+          You received this email because an OTP sign-in was requested for your address.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
